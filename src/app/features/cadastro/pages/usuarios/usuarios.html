@@ -1,1 +1,58 @@
-<p>usuarios works!</p>
+<section class="cadastro-container">
+    <div class="card-painel">
+        <h2>Cadastro de Usuários</h2>
+
+        <div class="msg-sucesso" *ngIf="mensagem">{{ mensagem }}</div>
+        <div class="msg-erro" *ngIf="erro">{{ erro }}</div>
+
+        <form class="form-grid" (ngSubmit)="salvarUsuario()">
+            <div class="campo">
+                <label for="u-nome">Usuário</label>
+                <input id="u-nome" name="username" [(ngModel)]="novoUsuario.username" required />
+            </div>
+
+            <div class="campo">
+                <label for="u-senha">Senha</label>
+                <input id="u-senha" name="password" type="password" [(ngModel)]="novoUsuario.password" required />
+            </div>
+
+            <div class="campo">
+                <label for="u-perfil">Perfil (RBAC)</label>
+                <select id="u-perfil" name="profile" [(ngModel)]="novoUsuario.profile">
+                    <option value="administrador">administrador</option>
+                    <option value="medico">medico</option>
+                    <option value="atendente">atendente</option>
+                </select>
+            </div>
+
+            <div class="campo-acoes">
+                <button type="submit" class="btn-salvar" [disabled]="salvando">
+                    {{ salvando ? 'Salvando...' : 'Cadastrar Usuário' }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card-painel">
+        <h3>Usuários Cadastrados</h3>
+        <table class="tabela-dados">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuário</th>
+                    <th>Perfil</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let u of usuarios">
+                    <td>{{ u.id }}</td>
+                    <td>{{ u.username }}</td>
+                    <td><span class="badge">{{ u.profile }}</span></td>
+                </tr>
+                <tr *ngIf="usuarios.length === 0">
+                    <td colspan="3">Nenhum usuário listado.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

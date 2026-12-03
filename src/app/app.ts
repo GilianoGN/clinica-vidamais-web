@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { AuthService } from './core/services/auth';
 
 @Component({
   selector: 'app-root',

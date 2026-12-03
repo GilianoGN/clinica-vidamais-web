@@ -1,1 +1,69 @@
-<p>medicos works!</p>
+<section class="cadastro-container">
+    <div class="card-painel">
+        <h2>Cadastro de Médicos</h2>
+
+        <div class="msg-sucesso" *ngIf="mensagem">{{ mensagem }}</div>
+        <div class="msg-erro" *ngIf="erro">{{ erro }}</div>
+
+        <form class="form-grid" (ngSubmit)="salvarMedico()">
+            <div class="campo">
+                <label for="m-nome">Nome do Médico</label>
+                <input id="m-nome" name="nome" [(ngModel)]="novoMedico.nome" placeholder="Ex: Dra. Ana Souza" required />
+            </div>
+
+            <div class="campo">
+                <label for="m-crm">CRM</label>
+                <input id="m-crm" name="crm" [(ngModel)]="novoMedico.crm" placeholder="Ex: 991234567" required />
+            </div>
+
+            <div class="campo">
+                <label for="m-esp">Especialidade</label>
+                <input id="m-esp" name="especialidade" [(ngModel)]="novoMedico.especialidade" placeholder="Ex: Clínico Geral" required />
+            </div>
+
+            <div class="campo-check">
+                <label>
+                    <input type="checkbox" name="disponivel" [(ngModel)]="novoMedico.disponivel" />
+                    Disponível para atendimento
+                </label>
+            </div>
+
+            <div class="campo-acoes">
+                <button type="submit" class="btn-salvar" [disabled]="salvando">
+                    {{ salvando ? 'Salvando...' : 'Cadastrar Médico' }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card-painel">
+        <h3>Médicos Cadastrados</h3>
+        <table class="tabela-dados">
+            <thead>
+                <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CRM</th>
+                <th>Especialidade</th>
+                <th>Disponibilidade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let m of medicos">
+                <td>{{ m.id }}</td>
+                <td>{{ m.nome }}</td>
+                <td>{{ m.crm }}</td>
+                <td>{{ m.especialidade }}</td>
+                <td>
+                    <span class="badge" [class.badge-ok]="m.disponivel" [class.badge-off]="!m.disponivel">
+                    {{ m.disponivel ? 'Disponível' : 'Indisponível' }}
+                    </span>
+                </td>
+                </tr>
+                <tr *ngIf="medicos.length === 0">
+                <td colspan="5">Nenhum médico cadastrado.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
