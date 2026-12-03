@@ -1,0 +1,46 @@
+<header class="topbar" *ngIf="auth.isAuthenticated()">
+    <div class="brand">Clínica <strong>Vida+</strong></div>
+    <nav class="nav-menu">
+        <!-- 1. Cadastro -->
+        <div class="dropdown">
+            <span>Cadastro ▾</span>
+            <div class="dropdown-content">
+                <a *nfIf="auth.getUserProfile() === 'administrador'" routerLink="/cadastro/usuario">Usuário</a>
+                <a routerLink="/cadastro/medicos">Médicos</a>
+                <a routerLink="/cadastro/pacientes">Pacientes</a>
+            </div>
+        </div>
+
+        <!-- 2. Agendamento -->
+        <div class="dropdown">
+            <span>Agendamento ▾</span>
+            <div class="dropdown-content">
+                <a routerLink="/agendamento/novo">Novo Agendamento</a>
+                <a routerLink="/agendamento/confirmar">Confirmar / Listar Agendas</a>
+            </div>
+        </div>
+
+        <!-- 3. Fila -->
+        <div class="dropdown">
+            <span>Fila ▾</span>
+            <div class="dropdown-content">
+                <a routerLink="/fila/dia">Fila do Dia / Chamar Próximo</a>
+            </div>
+        </div>
+
+        <!-- 4. Atendimento -->
+        <div class="dropdown">
+            <span>Atendimento ▾</span>
+            <div class="dropdown-content">
+                <a routerLink="/atendimento/evolucao">Registrar Evolução</a>
+                <a routerLink="/atendimento/exames">Solicitar / Listar Exames</a>
+                <a routerLink="/atendimento/receitas">Emitir e Imprimir Receitas</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="user-area">
+        <span class="badge-role">{{ auth.getUserProfile() | uppercase }}</span>
+        <button class="btn-logout" (click)="auth.logout()">Sair</button>
+    </div>
+</header>

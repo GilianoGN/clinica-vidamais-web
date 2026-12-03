@@ -1,0 +1,12 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { AgendamentoRoutingModule } from './agendamento-routing-module';
+import { NovoAgendamento } from './pages/novo-agendamento/novo-agendamento';
+import { ConfirmarAgendamento } from './pages/confirmar-agendamento/confirmar-agendamento';
+
+@NgModule({
+  declarations: [NovoAgendamento, ConfirmarAgendamento],
+  imports: [CommonModule, AgendamentoRoutingModule],
+})
+export class AgendamentoModule {}

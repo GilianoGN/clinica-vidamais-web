@@ -1,0 +1,47 @@
+<section class="login-page">
+    <form class="login-card" (ngSubmit)="onLogin()">
+        <div class="login-header">
+        <span class="login-brand">Clínica Vida+</span>
+        <h2>Entrar no Sistema</h2>
+        <p>Informe seu usuário e senha para acessar o painel.</p>
+        </div>
+
+        <div class="login-alert" *ngIf="erro">
+        {{ erro }}
+        </div>
+
+        <div class="form-field">
+        <label for="username">Usuário</label>
+        <input
+            id="username"
+            name="username"
+            type="text"
+            [(ngModel)]="username"
+            placeholder="Digite seu usuário"
+            required
+        />
+        </div>
+
+        <div class="form-field">
+        <label for="password">Senha</label>
+        <input
+            id="password"
+            name="password"
+            type="password"
+            [(ngModel)]="password"
+            placeholder="Digite sua senha"
+            required
+        />
+        </div>
+
+        <div class="login-actions">
+        <button type="submit" class="btn-primary" [disabled]="carregando">
+            {{ carregando ? 'Entrando...' : 'Login' }}
+        </button>
+
+        <button type="button" class="btn-secondary" (click)="onVoltar()" [disabled]="carregando">
+            Voltar
+        </button>
+        </div>
+    </form>
+</section>
