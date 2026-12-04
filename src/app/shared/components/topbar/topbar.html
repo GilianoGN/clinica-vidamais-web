@@ -5,7 +5,7 @@
         <div class="dropdown">
             <span>Cadastro ▾</span>
             <div class="dropdown-content">
-                <a *nfIf="auth.getUserProfile() === 'administrador'" routerLink="/cadastro/usuario">Usuário</a>
+                <a *ngIf="auth.getUserProfile() === 'administrador'" routerLink="/cadastro/usuarios">Usuário</a>
                 <a routerLink="/cadastro/medicos">Médicos</a>
                 <a routerLink="/cadastro/pacientes">Pacientes</a>
             </div>

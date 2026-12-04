@@ -9,10 +9,13 @@ export class AuthInterceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const token = this.auth.getToken();
-    if (token) {
-      req = req.clone({
-        setHeaders: { Authorization: 'Bearer ${token}' }
+    if (token && !req.url.includes('/auth/login')) {
+      const authReq = req.clone({
+        setHeaders: {
+          Authorization: `Bearer ${token}`
+        }
       });
+      return next.handle(authReq);
     }
     return next.handle(req);
   }

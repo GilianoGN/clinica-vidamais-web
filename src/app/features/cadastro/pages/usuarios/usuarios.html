@@ -8,7 +8,12 @@
         <form class="form-grid" (ngSubmit)="salvarUsuario()">
             <div class="campo">
                 <label for="u-nome">Usuário</label>
-                <input id="u-nome" name="username" [(ngModel)]="novoUsuario.username" required />
+                <input id="u-nome" name="username" [(ngModel)]="novoUsuario.name" required />
+            </div>
+
+            <div class="campo">
+                <label for="u-doc">Documento</label>
+                <input id="u-doc" name="documento" [(ngModel)]="novoUsuario.document" required />
             </div>
 
             <div class="campo">
@@ -40,17 +45,19 @@
                 <tr>
                     <th>ID</th>
                     <th>Usuário</th>
+                    <th>Documento</th>
                     <th>Perfil</th>
                 </tr>
             </thead>
             <tbody>
                 <tr *ngFor="let u of usuarios">
                     <td>{{ u.id }}</td>
-                    <td>{{ u.username }}</td>
+                    <td>{{ u.name }}</td>
+                    <td>{{ u.document || '-'}}</td>
                     <td><span class="badge">{{ u.profile }}</span></td>
                 </tr>
                 <tr *ngIf="usuarios.length === 0">
-                    <td colspan="3">Nenhum usuário listado.</td>
+                    <td colspan="4">Nenhum usuário listado.</td>
                 </tr>
             </tbody>
         </table>

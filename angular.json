@@ -27,6 +27,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "polyfills": [],
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [

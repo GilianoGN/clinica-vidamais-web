@@ -9,4 +9,6 @@ import { AuthService } from './core/services/auth';
 })
 export class App {
   protected readonly title = signal('clinica-vidamais-web');
+
+  constructor(public authService: AuthService) {}
 }

@@ -1,12 +1,12 @@
 <section class="cadastro-container">
-    <div class="stats-grid" *ngIf="estatisticas">
+<div class="stats-grid" *ngIf="estatisticas">
         <div class="stat-box">
         <span>Total de Pacientes</span>
-        <strong>{{ estatisticas.total }}</strong>
+        <strong>{{ estatisticas.total_pacientes }}</strong>
         </div>
         <div class="stat-box">
         <span>Média de Idade</span>
-        <strong>{{ estatisticas.media_idade }} anos</strong>
+        <strong>{{ estatisticas.idade_media }} anos</strong>
         </div>
         <div class="stat-box" *ngIf="estatisticas.mais_novo">
         <span>Mais Novo</span>

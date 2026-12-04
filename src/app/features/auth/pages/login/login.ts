@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth';
 
@@ -15,16 +15,27 @@ export class LoginComponent {
     erro = '';
     carregando = false;
 
-    constructor(private auth: AuthService, private router: Router) {}
+    constructor(
+        private auth: AuthService,
+        private router: Router,
+        private cdr: ChangeDetectorRef
+    ) {}
 
     onLogin(): void {
         this.erro = '';
         this.carregando = true;
+
         this.auth.login(this.username, this.password).subscribe({
-            next: () => this.router.navigate(['/agendamento/novo']),
-            error: (err) => {
-                this.erro = err?.error?.detail || 'Usuário ou senha inválidos.';
+            next: () => {
                 this.carregando = false;
+                this.router.navigate(['/agendamento/novo']).then(() => {
+                    this.cdr.detectChanges();
+                });
+            },
+            error: (err) => {
+                this.carregando = false;
+                this.erro = err?.error?.detail || 'Usuário ou senha inválidos.';
+                this.cdr.detectChanges();
             }
         });
     }
