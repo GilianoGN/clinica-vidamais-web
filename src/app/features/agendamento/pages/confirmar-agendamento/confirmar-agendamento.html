@@ -1,4 +1,4 @@
-<section class="cadastro-container">
+<section class="cadastro-container agendamento-page">
     <div class="card-painel">
         <h2>Confirmar Agendamentos</h2>
 
@@ -28,10 +28,10 @@
                     <td><span class="badge">{{ a.status }}</span></td>
                     <td>{{ a.pago ? 'Sim' : 'Não' }}</td>
                     <td>
-                        <button type="button" [disabled]="processandoId === a.id" (click)="confirmarAgendamento(a)">
+                        <button type="button" class="btn-acao btn-confirmar" [disabled]="processandoId === a.id" (click)="confirmarAgendamento(a)">
                             Confirmar
                         </button>
-                        <button type="button" [disabled]="processandoId === a.id" (click)="cancelarMedico(a)">
+                        <button type="button" class="btn-acao btn-cancelar" [disabled]="processandoId === a.id" (click)="cancelarMedico(a)">
                             Cancelar
                         </button>
                     </td>

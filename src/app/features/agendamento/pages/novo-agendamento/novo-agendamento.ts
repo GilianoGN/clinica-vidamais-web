@@ -5,7 +5,7 @@ import { finalize } from 'rxjs/operators';
 @Component({
   selector: 'app-novo-agendamento',
   standalone: false,
-  styleUrl: './novo-agendamento.css',
+  styleUrl: '../../../../../styles/_agendamento.css',
   templateUrl: './novo-agendamento.html',
 })
 export class NovoAgendamento implements OnInit{

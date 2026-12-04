@@ -1,0 +1,98 @@
+/* Estilos compartilhados para os fluxos de Agendamento */
+
+.agendamento-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    align-items: end;
+}
+
+.agendamento-page .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.agendamento-page .campo label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.agendamento-page .campo input,
+.agendamento-page .campo select {
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+}
+
+.agendamento-page .campo-check {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+}
+
+.agendamento-page .campo-check label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.agendamento-page .campo-acoes {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 4px;
+}
+
+.agendamento-page .acoes-linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.agendamento-page .btn-acao {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.agendamento-page .btn-acao:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.agendamento-page .btn-confirmar {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+.agendamento-page .btn-cancelar {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.tabela-dados {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-dados th,
+.tabela-dados td {
+    padding: 10px 18px; /* 10px em cima/baixo e 18px nas laterais */
+    text-align: left;
+    white-space: nowrap; /* evita que datas, badges ou IDs quebrem colados na coluna vizinha */
+}
+
+/* Opcional: um pouco mais de espaço antes da última coluna de ações */
+.tabela-dados th:last-child,
+.tabela-dados td:last-child {
+    padding-right: 24px;
+}

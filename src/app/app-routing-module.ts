@@ -23,6 +23,11 @@ const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'agendamento',
+    loadChildren: () => import('./features/agendamento/agendamento-module').then(m => m.AgendamentoModule),
+    canActivate: [authGuard]
+  },
+  {
     path: '**',
     redirectTo: '',
     pathMatch: 'full'

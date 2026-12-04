@@ -7,6 +7,6 @@ import { ConfirmarAgendamento } from './pages/confirmar-agendamento/confirmar-ag
 
 @NgModule({
   declarations: [NovoAgendamento, ConfirmarAgendamento],
-  imports: [CommonModule, AgendamentoRoutingModule],
+  imports: [CommonModule, FormsModule, AgendamentoRoutingModule],
 })
 export class AgendamentoModule {}

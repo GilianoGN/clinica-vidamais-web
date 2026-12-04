@@ -5,7 +5,7 @@ import { finalize } from 'rxjs/operators';
 @Component({
   selector: 'app-confirmar-agendamento',
   standalone: false,
-  styleUrl: './confirmar-agendamento.css',
+  styleUrl: '../../../../../styles/_agendamento.css',
   templateUrl: './confirmar-agendamento.html',
 })
 export class ConfirmarAgendamento implements OnInit {
