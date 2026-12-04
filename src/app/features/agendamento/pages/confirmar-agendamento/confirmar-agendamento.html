@@ -1,1 +1,45 @@
-<p>confirmar-agendamento works!</p>
+<section class="cadastro-container">
+    <div class="card-painel">
+        <h2>Confirmar Agendamentos</h2>
+
+        <div class="msg-sucesso" *ngIf="mensagem">{{ mensagem }}</div>
+        <div class="msg-erro" *ngIf="erro">{{ erro }}</div>
+
+        <table class="tabela-dados">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Data/Hora</th>
+                    <th>Paciente ID</th>
+                    <th>Médico ID</th>
+                    <th>Tipo</th>
+                    <th>Status</th>
+                    <th>Pago</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let a of agendas">
+                    <td>{{ a.id }}</td>
+                    <td>{{ a.data_hora | date:'dd/MM/yyyy HH:mm' }}</td>
+                    <td>{{ a.paciente_id }}</td>
+                    <td>{{ a.medico_id }}</td>
+                    <td>{{ a.tipo_atendi }}</td>
+                    <td><span class="badge">{{ a.status }}</span></td>
+                    <td>{{ a.pago ? 'Sim' : 'Não' }}</td>
+                    <td>
+                        <button type="button" [disabled]="processandoId === a.id" (click)="confirmarAgendamento(a)">
+                            Confirmar
+                        </button>
+                        <button type="button" [disabled]="processandoId === a.id" (click)="cancelarMedico(a)">
+                            Cancelar
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="agendas.length === 0">
+                    <td colspan="8">Nenhum agendamento para confirmar.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

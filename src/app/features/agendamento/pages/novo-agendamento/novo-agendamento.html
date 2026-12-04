@@ -1,1 +1,101 @@
-<p>novo-agendamento works!</p>
+<section class="cadastro-container">
+    <div class="card-painel">
+        <h2>Novo Agendamento</h2>
+
+        <div class="msg-sucesso" *ngIf="mensagem">{{ mensagem }}</div>
+        <div class="msg-erro" *ngIf="erro">{{ erro }}</div>
+
+        <form class="form-grid" (ngSubmit)="salvarAgendamento()">
+            <div class="campo">
+                <label for="ag-data">Data e Hora</label>
+                <input id="ag-data" name="data_hora" type="datetime-local" [(ngModel)]="novoAgendamento.data_hora" required />
+            </div>
+
+            <div class="campo">
+                <label for="ag-paciente">Paciente</label>
+                <select id="ag-paciente" name="paciente_id" [(ngModel)]="novoAgendamento.paciente_id" required *ngIf="pacientes.length > 0">
+                    <option [ngValue]="null" disabled>Selecione um paciente</option>
+                    <option *ngFor="let p of pacientes" [ngValue]="p.id">{{ p.id }} — {{ p.nome }}</option>
+                </select>
+                <input id="ag-paciente-id" name="paciente_id" type="number" [(ngModel)]="novoAgendamento.paciente_id" placeholder="ID do Paciente" required *ngIf="pacientes.length === 0" />
+            </div>
+
+            <div class="campo">
+                <label for="ag-medico">Médico</label>
+                <select id="ag-medico" name="medico_id" [(ngModel)]="novoAgendamento.medico_id" required *ngIf="medicos.length > 0">
+                    <option [ngValue]="null" disabled>Selecione um médico</option>
+                    <option *ngFor="let m of medicos" [ngValue]="m.id">{{ m.id }} — {{ m.nome }}</option>
+                </select>
+                <input id="ag-medico-id" name="medico_id" type="number" [(ngModel)]="novoAgendamento.medico_id" placeholder="ID do Médico" required *ngIf="medicos.length === 0" />
+            </div>
+
+            <div class="campo">
+                <label for="ag-tipo">Tipo de Atendimento</label>
+                <select id="ag-tipo" name="tipo_atendi" [(ngModel)]="novoAgendamento.tipo_atendi">
+                    <option value="Normal">Normal</option>
+                    <option value="Preferencial">Preferencial</option>
+                    <option value="Retorno">Retorno</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="ag-status">Status</label>
+                <select id="ag-status" name="status" [(ngModel)]="novoAgendamento.status">
+                    <option value="Agendada">Agendada</option>
+                    <option value="Confirmada">Confirmada</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="ag-valor">Valor da Consulta (R$)</label>
+                <input id="ag-valor" name="valor_consulta" type="number" step="0.01" min="0" [(ngModel)]="novoAgendamento.valor_consulta" required />
+            </div>
+
+            <div class="campo-check">
+                <label>
+                    <input type="checkbox" name="pago" [(ngModel)]="novoAgendamento.pago" />
+                    Consulta paga
+                </label>
+            </div>
+
+            <div class="campo-acoes">
+                <button type="submit" class="btn-salvar" [disabled]="salvando">
+                    {{ salvando ? 'Salvando...' : 'Salvar Agendamento' }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card-painel">
+        <h3>Agendamentos Registrados</h3>
+        <table class="tabela-dados">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Data/Hora</th>
+                    <th>Paciente ID</th>
+                    <th>Médico ID</th>
+                    <th>Tipo</th>
+                    <th>Status</th>
+                    <th>Valor</th>
+                    <th>Pago</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let a of agendas">
+                    <td>{{ a.id }}</td>
+                    <td>{{ a.data_hora | date:'dd/MM/yyyy HH:mm' }}</td>
+                    <td>{{ a.paciente_id }}</td>
+                    <td>{{ a.medico_id }}</td>
+                    <td>{{ a.tipo_atendi }}</td>
+                    <td><span class="badge">{{ a.status }}</span></td>
+                    <td>R$ {{ a.valor_consulta }}</td>
+                    <td>{{ a.pago ? 'Sim' : 'Não' }}</td>
+                </tr>
+                <tr *ngIf="agendas.length === 0">
+                    <td colspan="8">Nenhum agendamento encontrado.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
