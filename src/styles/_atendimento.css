@@ -1,8 +1,38 @@
+/* Estilos compartilhados e layout em caixa para Atendimento (Evolução, Exames e Receitas) */
+
+.atendimento-page.cadastro-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.atendimento-page .card-painel {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border-color, #dbe3ee);
+    border-radius: var(--radius, 10px);
+    padding: 24px;
+    box-shadow: var(--shadow, 0 8px 24px rgba(15, 23, 42, 0.08));
+}
+
+.atendimento-page .card-painel h2,
+.atendimento-page .card-painel h3 {
+    margin: 0 0 14px;
+    color: var(--text-dark, #1e293b);
+}
+
+.atendimento-page .subtitulo-secao {
+    margin: 0 0 16px;
+    font-size: 0.88rem;
+    color: var(--text-muted, #64748b);
+}
+
 .atendimento-page .form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
-    align-items: start;
+    align-items: end;
 }
 
 .atendimento-page .campo {
@@ -16,21 +46,29 @@
 }
 
 .atendimento-page .campo label {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    color: var(--text-dark);
+    color: var(--text-dark, #1e293b);
 }
 
 .atendimento-page .campo input,
 .atendimento-page .campo select,
 .atendimento-page .campo textarea {
-    padding: 8px 10px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
     font-size: 0.95rem;
     font-family: inherit;
-    background-color: var(--surface);
-    color: var(--text-dark);
+    background-color: var(--surface, #ffffff);
+    color: var(--text-dark, #1e293b);
+}
+
+.atendimento-page .campo input:disabled,
+.atendimento-page .campo select:disabled,
+.atendimento-page .campo textarea:disabled {
+    background-color: var(--bg-light, #f4f7fb);
+    color: var(--text-muted, #64748b);
+    cursor: not-allowed;
 }
 
 .atendimento-page .campo textarea {
@@ -41,60 +79,104 @@
 .atendimento-page .campo-acoes {
     grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
     gap: 10px;
+    flex-wrap: wrap;
     margin-top: 4px;
 }
 
 .atendimento-page .btn-salvar {
-    padding: 8px 16px;
+    padding: 10px 20px;
     border: none;
-    border-radius: var(--radius);
-    background-color: var(--primary);
-    color: var(--surface);
-    font-size: 0.9rem;
+    border-radius: 8px;
+    background-color: var(--primary, #0d6efd);
+    color: var(--surface, #ffffff);
+    font-size: 0.92rem;
     font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
     transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .atendimento-page .btn-salvar:hover:not(:disabled) {
-    background-color: var(--primary-dark);
+    background-color: var(--primary-dark, #084298);
 }
 
 .atendimento-page .btn-salvar:disabled {
-    opacity: 0.55;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.atendimento-page .btn-excluir {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--danger, #dc3545);
+    color: var(--surface, #ffffff);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.atendimento-page .btn-excluir:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.atendimento-page .btn-excluir:disabled {
+    opacity: 0.6;
     cursor: not-allowed;
 }
 
 .atendimento-page .btn-secundario {
-    padding: 6px 12px;
-    border: 1px solid var(--primary);
-    border-radius: var(--radius);
-    background-color: var(--surface);
-    color: var(--primary);
-    font-size: 0.85rem;
+    padding: 10px 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: var(--surface, #ffffff);
+    color: var(--text-dark, #1e293b);
+    font-size: 0.92rem;
     font-weight: 600;
     cursor: pointer;
+    white-space: nowrap;
     transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .atendimento-page .btn-secundario:hover:not(:disabled) {
-    background-color: var(--bg-light);
+    background-color: var(--bg-light, #f4f7fb);
 }
 
 .atendimento-page .btn-secundario:disabled {
-    opacity: 0.55;
+    opacity: 0.6;
     cursor: not-allowed;
+}
+
+.atendimento-page .btn-linha {
+    padding: 6px 14px;
+    border: 1px solid var(--primary, #0d6efd);
+    border-radius: 7px;
+    background-color: var(--surface, #ffffff);
+    color: var(--primary, #0d6efd);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.atendimento-page .btn-linha:hover:not(:disabled) {
+    background-color: var(--bg-light, #f4f7fb);
 }
 
 .atendimento-page .painel-impressao {
     margin-top: 16px;
     padding: 14px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius);
-    background-color: var(--bg-light);
-    color: var(--text-dark);
+    border: 1px solid var(--border-color, #dbe3ee);
+    border-radius: var(--radius, 10px);
+    background-color: var(--bg-light, #f4f7fb);
+    color: var(--text-dark, #1e293b);
 }
 
 .atendimento-page .painel-impressao pre {
@@ -104,9 +186,55 @@
     font-size: 0.92rem;
 }
 
+.atendimento-page .tabela-dados {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
 .atendimento-page .tabela-dados th,
 .atendimento-page .tabela-dados td {
     padding: 10px 18px;
     text-align: left;
+    border-bottom: 1px solid #e2e8f0;
     white-space: nowrap;
+}
+
+.atendimento-page .tabela-dados th {
+    background-color: #f8fafc;
+    color: var(--text-dark, #1e293b);
+    font-weight: 600;
+}
+
+.atendimento-page .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.atendimento-page .badge-ok {
+    background-color: rgba(25, 135, 84, 0.14);
+    color: #146c43;
+}
+
+.atendimento-page .msg-sucesso {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: rgba(25, 135, 84, 0.12);
+    color: #146c43;
+    border: 1px solid rgba(25, 135, 84, 0.3);
+}
+
+.atendimento-page .msg-erro {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: rgba(220, 53, 69, 0.12);
+    color: #b02a37;
+    border: 1px solid rgba(220, 53, 69, 0.3);
 }

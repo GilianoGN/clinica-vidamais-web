@@ -1,6 +1,6 @@
 <section class="cadastro-container agendamento-page">
     <div class="card-painel">
-        <h2>Novo Agendamento</h2>
+        <h2>Agendamento</h2>
 
         <div class="msg-sucesso" *ngIf="mensagem">{{ mensagem }}</div>
         <div class="msg-erro" *ngIf="erro">{{ erro }}</div>
@@ -13,25 +13,62 @@
 
             <div class="campo">
                 <label for="ag-paciente">Paciente</label>
-                <select id="ag-paciente" name="paciente_id" [(ngModel)]="novoAgendamento.paciente_id" required *ngIf="pacientes.length > 0">
+                <select
+                    id="ag-paciente"
+                    name="paciente_id"
+                    [(ngModel)]="novoAgendamento.paciente_id"
+                    [disabled]="agendamentoSelecionadoId !== null"
+                    required
+                    *ngIf="pacientes.length > 0"
+                >
                     <option [ngValue]="null" disabled>Selecione um paciente</option>
                     <option *ngFor="let p of pacientes" [ngValue]="p.id">{{ p.id }} — {{ p.nome }}</option>
                 </select>
-                <input id="ag-paciente-id" name="paciente_id" type="number" [(ngModel)]="novoAgendamento.paciente_id" placeholder="ID do Paciente" required *ngIf="pacientes.length === 0" />
+                <input
+                    id="ag-paciente-id"
+                    name="paciente_id"
+                    type="number"
+                    [(ngModel)]="novoAgendamento.paciente_id"
+                    [disabled]="agendamentoSelecionadoId !== null"
+                    placeholder="ID do Paciente"
+                    required
+                    *ngIf="pacientes.length === 0"
+                />
             </div>
 
             <div class="campo">
                 <label for="ag-medico">Médico</label>
-                <select id="ag-medico" name="medico_id" [(ngModel)]="novoAgendamento.medico_id" required *ngIf="medicos.length > 0">
+                <select
+                    id="ag-medico"
+                    name="medico_id"
+                    [(ngModel)]="novoAgendamento.medico_id"
+                    [disabled]="agendamentoSelecionadoId !== null"
+                    required
+                    *ngIf="medicos.length > 0"
+                >
                     <option [ngValue]="null" disabled>Selecione um médico</option>
                     <option *ngFor="let m of medicos" [ngValue]="m.id">{{ m.id }} — {{ m.nome }}</option>
                 </select>
-                <input id="ag-medico-id" name="medico_id" type="number" [(ngModel)]="novoAgendamento.medico_id" placeholder="ID do Médico" required *ngIf="medicos.length === 0" />
+                <input
+                    id="ag-medico-id"
+                    name="medico_id"
+                    type="number"
+                    [(ngModel)]="novoAgendamento.medico_id"
+                    [disabled]="agendamentoSelecionadoId !== null"
+                    placeholder="ID do Médico"
+                    required
+                    *ngIf="medicos.length === 0"
+                />
             </div>
 
             <div class="campo">
                 <label for="ag-tipo">Tipo de Atendimento</label>
-                <select id="ag-tipo" name="tipo_atendi" [(ngModel)]="novoAgendamento.tipo_atendi">
+                <select
+                    id="ag-tipo"
+                    name="tipo_atendi"
+                    [(ngModel)]="novoAgendamento.tipo_atendi"
+                    [disabled]="agendamentoSelecionadoId !== null"
+                >
                     <option value="Normal">Normal</option>
                     <option value="Emergencia">Emergencia</option>
                 </select>
@@ -58,8 +95,32 @@
             </div>
 
             <div class="campo-acoes">
-                <button type="submit" class="btn-salvar btn-acao btn-confirmar" [disabled]="salvando">
-                    {{ salvando ? 'Salvando...' : 'Salvar Agendamento' }}
+                <button type="submit" class="btn-salvar" [disabled]="salvando || excluindo">
+                    {{
+                        salvando
+                            ? 'Salvando...'
+                            : (agendamentoSelecionadoId !== null ? 'Atualizar Agendamento' : 'Salvar Agendamento')
+                    }}
+                </button>
+
+                <button
+                    *ngIf="agendamentoSelecionadoId !== null"
+                    type="button"
+                    class="btn-excluir"
+                    [disabled]="salvando || excluindo"
+                    (click)="excluirAgendamentoSelecionado()"
+                >
+                    {{ excluindo ? 'Excluindo...' : 'Excluir Agendamento' }}
+                </button>
+
+                <button
+                    *ngIf="agendamentoSelecionadoId !== null"
+                    type="button"
+                    class="btn-secundario"
+                    [disabled]="salvando || excluindo"
+                    (click)="cancelarEdicao()"
+                >
+                    Cancelar Edição
                 </button>
             </div>
         </form>
@@ -67,6 +128,10 @@
 
     <div class="card-painel">
         <h3>Agendamentos Registrados</h3>
+        <p style="margin-top: 0; font-size: 0.88rem; color: var(--text-muted);">
+            Clique na data/hora do agendamento para selecionar, editar ou excluir.
+        </p>
+
         <table class="tabela-dados">
             <thead>
                 <tr>
@@ -81,9 +146,21 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let a of agendas">
+                <tr
+                    *ngFor="let a of agendas"
+                    [style.background-color]="agendamentoSelecionadoId === a.id ? 'var(--bg-light)' : ''"
+                >
                     <td>{{ a.id }}</td>
-                    <td>{{ a.data_hora | date:'dd/MM/yyyy HH:mm' }}</td>
+                    <td>
+                        <button
+                            type="button"
+                            (click)="selecionarAgendamento(a)"
+                            title="Clique para selecionar este agendamento"
+                            style="background: none; border: none; padding: 0; color: var(--primary); font-weight: 600; text-decoration: underline; cursor: pointer;"
+                        >
+                            {{ a.data_hora | date:'dd/MM/yyyy HH:mm' }}
+                        </button>
+                    </td>
                     <td>{{ a.paciente_id }}</td>
                     <td>{{ a.medico_id }}</td>
                     <td>{{ a.tipo_atendi }}</td>

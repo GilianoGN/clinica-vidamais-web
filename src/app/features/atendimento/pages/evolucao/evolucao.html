@@ -8,7 +8,15 @@
         <form class="form-grid" (ngSubmit)="salvarAtendimento()">
             <div class="campo">
                 <label for="ev-agenda">ID da Agenda</label>
-                <input id="ev-agenda" name="agenda_id" type="number" min="1" [(ngModel)]="novoAtendimento.agenda_id" required />
+                <input
+                    id="ev-agenda"
+                    name="agenda_id"
+                    type="number"
+                    min="1"
+                    [(ngModel)]="novoAtendimento.agenda_id"
+                    [disabled]="atendimentoSelecionadoId !== null"
+                    required
+                />
             </div>
 
             <div class="campo">
@@ -27,8 +35,52 @@
             </div>
 
             <div class="campo-acoes">
-                <button type="submit" class="btn-salvar" [disabled]="salvando">
-                    {{ salvando ? 'Salvando...' : 'Salvar Atendimento' }}
+                <button type="submit" class="btn-salvar" [disabled]="salvando || excluindo">
+                    {{
+                        salvando
+                            ? 'Salvando...'
+                            : (atendimentoSelecionadoId !== null ? 'Atualizar Atendimento' : 'Salvar Atendimento')
+                    }}
+                </button>
+
+                <button
+                    *ngIf="atendimentoSelecionadoId !== null"
+                    type="button"
+                    class="btn-excluir"
+                    [disabled]="salvando || excluindo"
+                    (click)="excluirAtendimentoSelecionado()"
+                >
+                    {{ excluindo ? 'Excluindo...' : 'Excluir Atendimento' }}
+                </button>
+
+                <button
+                    *ngIf="atendimentoSelecionadoId !== null"
+                    type="button"
+                    class="btn-secundario"
+                    [disabled]="salvando || excluindo"
+                    (click)="irParaExames()"
+                >
+                    Exames
+                </button>
+
+                <button
+                    *ngIf="atendimentoSelecionadoId !== null"
+                    type="button"
+                    class="btn-secundario"
+                    [disabled]="salvando || excluindo"
+                    (click)="irParaReceitas()"
+                >
+                    Receitas
+                </button>
+
+                <button
+                    *ngIf="atendimentoSelecionadoId !== null"
+                    type="button"
+                    class="btn-secundario"
+                    [disabled]="salvando || excluindo"
+                    (click)="cancelarEdicao()"
+                >
+                    Cancelar Edição
                 </button>
             </div>
         </form>
@@ -36,6 +88,10 @@
 
     <div class="card-painel">
         <h3>Atendimentos Registrados</h3>
+        <p class="subtitulo-secao">
+            Clique no diagnóstico do atendimento para selecionar, editar, excluir, solicitar exames ou emitir receitas.
+        </p>
+
         <table class="tabela-dados">
             <thead>
                 <tr>
@@ -47,9 +103,20 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let a of atendimentos">
+                <tr
+                    *ngFor="let a of atendimentos"
+                    [style.background-color]="atendimentoSelecionadoId === a.id ? 'var(--bg-light)' : ''"
+                >
                     <td>{{ a.id }}</td>
-                    <td>{{ a.agenda_id }}</td>
+                    <td>
+                        <button
+                            type="button"
+                            (click)="selecionarAtendimento(a)"
+                            title="Clique para selecionar este atendimento"
+                            style="background: none; border: none; padding: 0; color: var(--primary); font-weight: 600; text-decoration: underline; cursor: pointer;"
+                        >
+                            {{ a.agenda_id }}
+                        </button>
                     <td>{{ a.data_atendi | date:'dd/MM/yyyy HH:mm' }}</td>
                     <td>{{ a.diagnostico }}</td>
                     <td>{{ a.evolucao_clinica }}</td>

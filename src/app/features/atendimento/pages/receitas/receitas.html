@@ -8,7 +8,15 @@
         <form class="form-grid" (ngSubmit)="salvarReceita()">
             <div class="campo">
                 <label for="rec-atendi">ID do Atendimento</label>
-                <input id="rec-atendi" name="atendi_id" type="number" min="1" [(ngModel)]="novaReceita.atendi_id" required />
+                <input
+                    id="rec-atendi"
+                    name="atendi_id"
+                    type="number"
+                    min="1"
+                    [(ngModel)]="novaReceita.atendi_id"
+                    [disabled]="receitaSelecionadaId !== null"
+                    required
+                />
             </div>
 
             <div class="campo">
@@ -27,20 +35,52 @@
             </div>
 
             <div class="campo-acoes">
-                <button type="submit" class="btn-salvar" [disabled]="salvando">
-                    {{ salvando ? 'Emitindo...' : 'Emitir Receita' }}
+                <button type="submit" class="btn-salvar" [disabled]="salvando || imprimindo">
+                    {{
+                        salvando
+                            ? 'Salvando...'
+                            : (receitaSelecionadaId !== null ? 'Atualizar Receita' : 'Emitir Receita')
+                    }}
+                </button>
+
+                <button
+                    *ngIf="receitaAlvoImpressaoId !== null"
+                    type="button"
+                    class="btn-secundario"
+                    [disabled]="salvando || imprimindo"
+                    (click)="imprimirReceitaSelecionada()"
+                >
+                    {{ imprimindo ? 'Preparando...' : 'Imprimir Receita #' + receitaAlvoImpressaoId }}
+                </button>
+
+                <button
+                    *ngIf="receitaSelecionadaId !== null"
+                    type="button"
+                    class="btn-secundario"
+                    [disabled]="salvando || imprimindo"
+                    (click)="cancelarEdicao()"
+                >
+                    Cancelar Edição
                 </button>
             </div>
         </form>
 
-        <div class="painel-impressao" *ngIf="textoImpressao">
-            <strong>Prévia da Receita #{{ receitaImpressaoId }}</strong>
-            <pre>{{ textoImpressao }}</pre>
+        <div class="painel-impressao" *ngIf="exibirPreviaFallback && dadosImpressao">
+            <strong>{{ dadosImpressao.titulo }} — Receita #{{ dadosImpressao.receitaId }}</strong>
+            <p style="margin: 8px 0 4px;"><strong>Médico:</strong> {{ dadosImpressao.medicoNome }} (CRM: {{ dadosImpressao.medicoCrm }} — {{ dadosImpressao.medicoEspecialidade }})</p>
+            <p style="margin: 4px 0 8px;"><strong>Paciente:</strong> {{ dadosImpressao.pacienteNome }} (CPF: {{ dadosImpressao.pacienteCpf }} — {{ dadosImpressao.pacienteIdade }})</p>
+            <p style="margin: 4px 0;"><strong>Data de Emissão:</strong> {{ dadosImpressao.dataEmissao }}</p>
+            <p style="margin: 4px 0;"><strong>Medicamentos:</strong> {{ dadosImpressao.medicamentos }}</p>
+            <p style="margin: 4px 0;"><strong>Posologia:</strong> {{ dadosImpressao.posologia }}</p>
         </div>
     </div>
 
     <div class="card-painel">
         <h3>Receitas Emitidas</h3>
+        <p class="subtitulo-secao">
+            Clique nos medicamentos da receita para selecionar e editar ou imprimir.
+        </p>
+
         <table class="tabela-dados">
             <thead>
                 <tr>
@@ -49,24 +89,30 @@
                     <th>Data Emissão</th>
                     <th>Medicamentos</th>
                     <th>Posologia</th>
-                    <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let r of receitas">
+                <tr
+                    *ngFor="let r of receitas"
+                    [style.background-color]="receitaSelecionadaId === r.id ? 'var(--bg-light)' : ''"
+                >
                     <td>{{ r.id }}</td>
                     <td>{{ r.atendi_id }}</td>
                     <td>{{ r.data_emissao | date:'dd/MM/yyyy' }}</td>
-                    <td>{{ r.medicamentos }}</td>
-                    <td>{{ r.posologia }}</td>
                     <td>
-                        <button type="button" class="btn-secundario" (click)="imprimirReceita(r.id)">
-                            Imprimir
+                        <button
+                            type="button"
+                            (click)="selecionarReceita(r)"
+                            title="Clique para selecionar esta receita"
+                            style="background: none; border: none; padding: 0; color: var(--primary); font-weight: 600; text-decoration: underline; cursor: pointer;"
+                        >
+                            {{ r.medicamentos }}
                         </button>
                     </td>
+                    <td>{{ r.posologia }}</td>
                 </tr>
                 <tr *ngIf="receitas.length === 0">
-                    <td colspan="6">Nenhuma receita encontrada.</td>
+                    <td colspan="5">Nenhuma receita encontrada.</td>
                 </tr>
             </tbody>
         </table>

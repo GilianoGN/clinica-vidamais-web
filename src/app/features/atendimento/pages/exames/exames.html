@@ -1,6 +1,6 @@
 <section class="cadastro-container atendimento-page">
     <div class="card-painel">
-        <h2>Solicitar / Registrar Exames</h2>
+        <h2>Registrar Exames</h2>
 
         <div class="msg-sucesso" *ngIf="mensagem">{{ mensagem }}</div>
         <div class="msg-erro" *ngIf="erro">{{ erro }}</div>
@@ -8,7 +8,15 @@
         <form class="form-grid" (ngSubmit)="salvarExame()">
             <div class="campo">
                 <label for="ex-atendi">ID do Atendimento</label>
-                <input id="ex-atendi" name="atendi_id" type="number" min="1" [(ngModel)]="novoExame.atendi_id" required />
+                <input
+                    id="ex-atendi"
+                    name="atendi_id"
+                    type="number"
+                    min="1"
+                    [(ngModel)]="novoExame.atendi_id"
+                    [disabled]="exameSelecionadoId !== null"
+                    required
+                />
             </div>
 
             <div class="campo">
@@ -36,8 +44,32 @@
             </div>
 
             <div class="campo-acoes">
-                <button type="submit" class="btn-salvar" [disabled]="salvando">
-                    {{ salvando ? 'Salvando...' : 'Salvar Exame' }}
+                <button type="submit" class="btn-salvar" [disabled]="salvando || excluindo">
+                    {{
+                        salvando
+                            ? 'Salvando...'
+                            : (exameSelecionadoId !== null ? 'Atualizar Exame' : 'Salvar Exame')
+                    }}
+                </button>
+
+                <button
+                    *ngIf="exameSelecionadoId !== null"
+                    type="button"
+                    class="btn-excluir"
+                    [disabled]="salvando || excluindo"
+                    (click)="excluirExameSelecionado()"
+                >
+                    {{ excluindo ? 'Excluindo...' : 'Excluir Exame' }}
+                </button>
+
+                <button
+                    *ngIf="exameSelecionadoId !== null"
+                    type="button"
+                    class="btn-secundario"
+                    [disabled]="salvando || excluindo"
+                    (click)="cancelarEdicao()"
+                >
+                    Cancelar Edição
                 </button>
             </div>
         </form>
@@ -45,6 +77,10 @@
 
     <div class="card-painel">
         <h3>Exames Registrados</h3>
+        <p class="subtitulo-secao">
+            Clique no nome do exame para selecionar, editar ou excluir.
+        </p>
+
         <table class="tabela-dados">
             <thead>
                 <tr>
@@ -57,10 +93,22 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let e of exames">
+                <tr
+                    *ngFor="let e of exames"
+                    [style.background-color]="exameSelecionadoId === e.id ? 'var(--bg-light)' : ''"
+                >
                     <td>{{ e.id }}</td>
                     <td>{{ e.atendi_id }}</td>
-                    <td>{{ e.nome_exame }}</td>
+                    <td>
+                        <button
+                            type="button"
+                            (click)="selecionarExame(e)"
+                            title="Clique para selecionar este exame"
+                            style="background: none; border: none; padding: 0; color: var(--primary); font-weight: 600; text-decoration: underline; cursor: pointer;"
+                        >
+                            {{ e.nome_exame }}
+                        </button>
+                    </td>
                     <td><span class="badge">{{ e.status }}</span></td>
                     <td>{{ e.resultado }}</td>
                     <td>R$ {{ e.valor_exame }}</td>

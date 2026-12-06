@@ -1,5 +1,6 @@
 <header class="topbar" *ngIf="auth.isAuthenticated()">
     <div class="brand">Clínica <strong>Vida+</strong></div>
+
     <nav class="nav-menu">
         <!-- 1. Cadastro -->
         <div class="dropdown">
@@ -33,14 +34,12 @@
             <span>Atendimento ▾</span>
             <div class="dropdown-content">
                 <a routerLink="/atendimento/evolucao">Registrar Evolução</a>
-                <a routerLink="/atendimento/exames">Solicitar / Listar Exames</a>
-                <a routerLink="/atendimento/receitas">Emitir e Imprimir Receitas</a>
             </div>
         </div>
     </nav>
 
     <div class="user-area">
         <span class="badge-role">{{ auth.getUserProfile() | uppercase }}</span>
-        <button class="btn-logout" (click)="auth.logout()">Sair</button>
+        <button type="button" class="btn-logout" (click)="sair()">Sair</button>
     </div>
 </header>

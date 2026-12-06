@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs/operators';
 
@@ -9,10 +9,12 @@ import { finalize } from 'rxjs/operators';
   styleUrl: './fila-dia.css',
   templateUrl: './fila-dia.html',
 })
-export class FilaDia implements OnInit{
+export class FilaDia implements OnInit {
   private readonly apiUrl = 'https://clinica-vidamais-api.onrender.com';
 
   fila: any[] = [];
+  pacientesMap = new Map<number, string>();
+  medicosMap = new Map<number, string>();
   ultimoChamado: any = null;
 
   mostrarFormAtendimento = false;
@@ -37,6 +39,7 @@ export class FilaDia implements OnInit{
   ) {}
 
   ngOnInit(): void {
+    this.carregarAuxiliares();
     this.carregarFila();
   }
 
@@ -61,6 +64,42 @@ export class FilaDia implements OnInit{
     }
     const limpo = valorInput.replace(/Z$/i, '').replace(/\.\d+$/, '');
     return limpo.length === 16 ? `${limpo}:00` : limpo;
+  }
+
+  private carregarAuxiliares(): void {
+    const params = new HttpParams().set('limit', '100').set('skip', '0');
+
+    this.http.get<any[]>(`${this.apiUrl}/pacientes/`, { params }).subscribe({
+      next: (dados) => {
+        this.pacientesMap.clear();
+        if (Array.isArray(dados)) {
+          dados.forEach((p) => this.pacientesMap.set(Number(p.id), p.nome));
+        }
+        this.cdr.detectChanges();
+      },
+      error: () => {},
+    });
+
+    this.http.get<any[]>(`${this.apiUrl}/medicos/`, { params }).subscribe({
+      next: (dados) => {
+        this.medicosMap.clear();
+        if (Array.isArray(dados)) {
+          dados.forEach((m) => this.medicosMap.set(Number(m.id), m.nome));
+        }
+        this.cdr.detectChanges();
+      },
+      error: () => {},
+    });
+  }
+
+  nomePaciente(id: number): string {
+    const nome = this.pacientesMap.get(Number(id));
+    return nome ? `${id} — ${nome}` : `#${id}`;
+  }
+
+  nomeMedico(id: number): string {
+    const nome = this.medicosMap.get(Number(id));
+    return nome ? `${id} — ${nome}` : `#${id}`;
   }
 
   carregarFila(): void {
@@ -106,10 +145,10 @@ export class FilaDia implements OnInit{
         next: (chamado) => {
           this.ultimoChamado = chamado || null;
           this.mensagem = chamado?.id
-            ? `Próximo chamado: Agendamento #${chamado.id} (Paciente #${chamado.paciente_id})`
+            ? `Próximo chamado: Agendamento #${chamado.id} (Paciente ${this.nomePaciente(chamado.paciente_id)}). Confirme abaixo para gerar o atendimento.`
             : 'Próximo paciente chamado com sucesso!';
-            this.cdr.detectChanges();
-            this.carregarFila();
+          this.cdr.detectChanges();
+          this.carregarFila();
         },
         error: (err) => {
           console.error('Erro POST /agendas/fila-fifo/chamar-proximo:', err);
@@ -144,7 +183,7 @@ export class FilaDia implements OnInit{
     this.erro = '';
     this.salvandoAtendimento = true;
 
-const payload = {
+    const payload = {
       agenda_id: Number(this.novoAtendimento.agenda_id),
       data_atendi: this.formatarDataHoraSemZ(this.novoAtendimento.data_atendi),
       evolucao_clinica: this.novoAtendimento.evolucao_clinica.trim(),
