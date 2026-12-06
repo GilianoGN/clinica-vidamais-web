@@ -46,6 +46,17 @@ export class NovoAgendamento implements OnInit{
     return detalhe || (typeof err?.error === 'string' ? err.error : '') || padrao;
   }
 
+  private formatarDataHoraSemZ(valorInput: string): string {
+    if (!valorInput) {
+      const agora = new Date();
+      const pad = (n: number) => String(n).padStart(2, '0');
+      return `${agora.getFullYear()}-${pad(agora.getMonth() + 1)}-${pad(agora.getDate())}T${pad(agora.getHours())}:${pad(agora.getMinutes())}:00`;
+    }
+
+    const limpo = valorInput.replace(/Z$/i, '').replace(/\.\d+$/, '');
+    return limpo.length === 16 ? `${limpo}:00` : limpo;
+  }
+
   private carregarAuxiliares(): void {
     const params = new HttpParams().set('limit', '50').set('skip', '0');
 
@@ -89,9 +100,7 @@ export class NovoAgendamento implements OnInit{
     this.salvando = true;
 
     const payload = {
-      data_hora: this.novoAgendamento.data_hora
-        ? new Date(this.novoAgendamento.data_hora).toISOString()
-        : new Date().toISOString(),
+      data_hora: this.formatarDataHoraSemZ(this.novoAgendamento.data_hora),
       paciente_id: Number(this.novoAgendamento.paciente_id),
       medico_id: Number(this.novoAgendamento.medico_id),
       tipo_atendi: this.novoAgendamento.tipo_atendi,

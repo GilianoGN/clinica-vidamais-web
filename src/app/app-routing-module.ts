@@ -28,6 +28,16 @@ const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'fila',
+    loadChildren: () => import('./features/fila/fila-module').then(m => m.FilaModule),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'atendimento',
+    loadChildren: () => import('./features/atendimento/atendimento-module').then(m => m.AtendimentoModule),
+    canActivate: [authGuard]
+  },
+  {
     path: '**',
     redirectTo: '',
     pathMatch: 'full'

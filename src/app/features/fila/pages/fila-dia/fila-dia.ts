@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-fila-dia',
@@ -6,4 +8,85 @@ import { Component } from '@angular/core';
   styleUrl: './fila-dia.css',
   templateUrl: './fila-dia.html',
 })
-export class FilaDia {}
+export class FilaDia implements OnInit{
+  private readonly apiUrl = 'https://clinica-vidamais-api.onrender.com';
+
+  fila: any[] = [];
+  ultimoChamado: any = null;
+
+  mensagem = '';
+  erro = '';
+  carregando = false;
+  chamandoProximo = false;
+
+  constructor(
+    private http: HttpClient,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+    this.carregarFila();
+  }
+
+  private extrairErro(err: any, padrao: string): string {
+    const detalhe = Array.isArray(err?.error?.detail)
+      ? err.error.detail.map((d: any) => `${d.loc?.join('.')} - ${d.msg}`).join(' | ')
+      : err?.error?.detail;
+    return detalhe || (typeof err?.error === 'string' ? err.error : '') || padrao;
+  }
+
+  carregarFila(): void {
+    this.erro = '';
+    this.carregando = true;
+
+    this.http
+      .get<any[]>(`${this.apiUrl}/agendas/fila-fifo`)
+      .pipe(
+        finalize(() => {
+          this.carregando = false;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+        next: (dados) => {
+          this.fila = Array.isArray(dados) ? [...dados] : [];
+          this.cdr.detectChanges();
+        },
+        error: (err) => {
+          console.error('Erro GET /agendas/fila-fifo:', err);
+          this.erro = this.extrairErro(err, `Erro ao carregar a fila (status ${err?.status || 'rede'}).`);
+          this.cdr.detectChanges();
+        },
+      });
+  }
+
+  chamarProximo(): void {
+    this.mensagem = '';
+    this.erro = '';
+    this.chamandoProximo = true;
+
+    this.http
+      .post<any>(`${this.apiUrl}/agendas/fila-fifo/chamar-proximo`, {})
+      .pipe(
+        finalize(() => {
+          this.chamandoProximo = false;
+          this.cdr.detectChanges();
+        })
+      )
+      .subscribe({
+        next: (chamado) => {
+          this.ultimoChamado = chamado || null;
+          this.mensagem = chamado?.id
+            ? `Próximo chamado: Agendamento #${chamado.id} (Paciente #${chamado.paciente_id})`
+            : 'Próximo paciente chamado com sucesso!';
+            this.cdr.detectChanges();
+            this.carregarFila();
+        },
+        error: (err) => {
+          console.error('Erro POST /agendas/fila-fifo/chamar-proximo:', err);
+          this.erro = this.extrairErro(err, `Não foi possível chamar o próximo (status ${err?.status || 'rede'}).`);
+          this.cdr.detectChanges();
+        },
+      });
+  }
+}

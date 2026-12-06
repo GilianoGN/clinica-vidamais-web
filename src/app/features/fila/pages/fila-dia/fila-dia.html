@@ -1,1 +1,69 @@
-<p>fila-dia works!</p>
+<section class="cadastro-container fila-page">
+    <div class="card-painel">
+        <div class="fila-header">
+            <h2>Fila do Dia (FIFO)</h2>
+            <div class="fila-acoes">
+                <button
+                    type="button"
+                    class="btn-salvar"
+                    [disabled]="chamandoProximo"
+                    (click)="chamarProximo()"
+                >
+                    {{ chamandoProximo ? 'Chamando...' : 'Chamar Próximo' }}
+                </button>
+                <button
+                    type="button"
+                    class="btn-secundario"
+                    [disabled]="carregando"
+                    (click)="carregarFila()"
+                >
+                    {{ carregando ? 'Atualizando...' : 'Atualizar Fila' }}
+                </button>
+            </div>
+        </div>
+
+        <div class="msg-sucesso" *ngIf="mensagem">{{ mensagem }}</div>
+        <div class="msg-erro" *ngIf="erro">{{ erro }}</div>
+
+        <div class="destaque-chamado" *ngIf="ultimoChamado">
+            <strong>Último Chamado:</strong>
+            <span>Agenda #{{ ultimoChamado.id }}</span>
+            <span>Paciente ID: {{ ultimoChamado.paciente_id }}</span>
+            <span>Médico ID: {{ ultimoChamado.medico_id }}</span>
+            <span class="badge">{{ ultimoChamado.status }}</span>
+        </div>
+    </div>
+
+    <div class="card-painel">
+        <h3>Aguardando Atendimento</h3>
+        <table class="tabela-dados">
+            <thead>
+                <tr>
+                    <th>Posição</th>
+                    <th>ID</th>
+                    <th>Data/Hora</th>
+                    <th>Paciente ID</th>
+                    <th>Médico ID</th>
+                    <th>Tipo</th>
+                    <th>Status</th>
+                    <th>Pago</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of fila; let i = index">
+                    <td>{{ i + 1 }}º</td>
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.data_hora | date:'dd/MM/yyyy HH:mm' }}</td>
+                    <td>{{ item.paciente_id }}</td>
+                    <td>{{ item.medico_id }}</td>
+                    <td>{{ item.tipo_atendi }}</td>
+                    <td><span class="badge">{{ item.status }}</span></td>
+                    <td>{{ item.pago ? 'Sim' : 'Não' }}</td>
+                </tr>
+                <tr *ngIf="!carregando && fila.length === 0">
+                    <td colspan="8">Nenhum paciente na fila no momento.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

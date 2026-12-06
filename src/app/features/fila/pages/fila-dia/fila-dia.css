@@ -1,0 +1,76 @@
+.fila-page .fila-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.fila-page .fila-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fila-page .btn-salvar {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--primary);
+    color: var(--surface);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.fila-page .btn-salvar:hover:not(:disabled) {
+    background-color: var(--primary-dark);
+}
+
+.fila-page .btn-salvar:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.fila-page .btn-secundario {
+    padding: 8px 16px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.fila-page .btn-secundario:hover:not(:disabled) {
+    background-color: var(--bg-light);
+}
+
+.fila-page .btn-secundario:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.fila-page .destaque-chamado {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.fila-page .tabela-dados th,
+.fila-page .tabela-dados td {
+    padding: 10px 18px;
+    text-align: left;
+    white-space: nowrap;
+}

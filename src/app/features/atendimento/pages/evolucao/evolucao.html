@@ -1,1 +1,63 @@
-<p>evolucao works!</p>
+<section class="cadastro-container atendimento-page">
+    <div class="card-painel">
+        <h2>Registrar Evolução Clínica</h2>
+
+        <div class="msg-sucesso" *ngIf="mensagem">{{ mensagem }}</div>
+        <div class="msg-erro" *ngIf="erro">{{ erro }}</div>
+
+        <form class="form-grid" (ngSubmit)="salvarAtendimento()">
+            <div class="campo">
+                <label for="ev-agenda">ID da Agenda</label>
+                <input id="ev-agenda" name="agenda_id" type="number" min="1" [(ngModel)]="novoAtendimento.agenda_id" required />
+            </div>
+
+            <div class="campo">
+                <label for="ev-data">Data e Hora do Atendimento</label>
+                <input id="ev-data" name="data_atendi" type="datetime-local" [(ngModel)]="novoAtendimento.data_atendi" required />
+            </div>
+
+            <div class="campo campo-full">
+                <label for="ev-evolucao">Evolução Clínica</label>
+                <textarea id="ev-evolucao" name="evolucao_clinica" [(ngModel)]="novoAtendimento.evolucao_clinica" required></textarea>
+            </div>
+
+            <div class="campo campo-full">
+                <label for="ev-diagnostico">Diagnóstico</label>
+                <textarea id="ev-diagnostico" name="diagnostico" [(ngModel)]="novoAtendimento.diagnostico" required></textarea>
+            </div>
+
+            <div class="campo-acoes">
+                <button type="submit" class="btn-salvar" [disabled]="salvando">
+                    {{ salvando ? 'Salvando...' : 'Salvar Atendimento' }}
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card-painel">
+        <h3>Atendimentos Registrados</h3>
+        <table class="tabela-dados">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Agenda ID</th>
+                    <th>Data/Hora</th>
+                    <th>Diagnóstico</th>
+                    <th>Evolução Clínica</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let a of atendimentos">
+                    <td>{{ a.id }}</td>
+                    <td>{{ a.agenda_id }}</td>
+                    <td>{{ a.data_atendi | date:'dd/MM/yyyy HH:mm' }}</td>
+                    <td>{{ a.diagnostico }}</td>
+                    <td>{{ a.evolucao_clinica }}</td>
+                </tr>
+                <tr *ngIf="atendimentos.length === 0">
+                    <td colspan="5">Nenhum atendimento registrado.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
