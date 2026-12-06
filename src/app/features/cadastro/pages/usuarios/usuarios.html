@@ -17,8 +17,16 @@
             </div>
 
             <div class="campo">
-                <label for="u-senha">Senha</label>
-                <input id="u-senha" name="password" type="password" [(ngModel)]="novoUsuario.password" required />
+                <label for="u-senha">
+                    {{ usuarioSelecionadoId !== null ? 'Nova Senha (opcional)' : 'Senha' }}
+                </label>
+                <input
+                    id="u-senha"
+                    name="password"
+                    type="password"
+                    [(ngModel)]="novoUsuario.password"
+                    [required]="usuarioSelecionadoId === null"
+                />
             </div>
 
             <div class="campo">
@@ -30,9 +38,41 @@
                 </select>
             </div>
 
-            <div class="campo-acoes">
-                <button type="submit" class="btn-salvar" [disabled]="salvando">
-                    {{ salvando ? 'Salvando...' : 'Cadastrar Usuário' }}
+            <div
+                class="campo-acoes"
+                style="grid-column: 1 / -1; display: flex; flex-direction: row; align-items: center; gap: 10px; flex-wrap: wrap;"
+            >
+                <button
+                    type="submit"
+                    class="btn-salvar"
+                    [disabled]="salvando || excluindo"
+                    style="white-space: nowrap;"
+                >
+                    {{
+                        salvando
+                            ? 'Salvando...'
+                            : (usuarioSelecionadoId !== null ? 'Atualizar Usuário' : 'Cadastrar Usuário')
+                    }}
+                </button>
+
+                <button
+                    *ngIf="usuarioSelecionadoId !== null"
+                    type="button"
+                    [disabled]="salvando || excluindo"
+                    (click)="excluirUsuarioSelecionado()"
+                    style="padding: 10px 18px; border: none; border-radius: 8px; background-color: var(--danger, #dc3545); color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap;"
+                >
+                    {{ excluindo ? 'Excluindo...' : 'Excluir Usuário' }}
+                </button>
+
+                <button
+                    *ngIf="usuarioSelecionadoId !== null"
+                    type="button"
+                    [disabled]="salvando || excluindo"
+                    (click)="cancelarEdicao()"
+                    style="padding: 10px 18px; border: 1px solid #cbd5e1; border-radius: 8px; background-color: #fff; color: var(--text-dark, #1e293b); font-weight: 600; cursor: pointer; white-space: nowrap;"
+                >
+                    Cancelar Edição
                 </button>
             </div>
         </form>
@@ -40,6 +80,10 @@
 
     <div class="card-painel">
         <h3>Usuários Cadastrados</h3>
+        <p style="margin-top: 0; font-size: 0.88rem; color: var(--text-muted);">
+            Clique no nome do usuário para selecionar, editar ou excluir.
+        </p>
+
         <table class="tabela-dados">
             <thead>
                 <tr>
@@ -50,10 +94,22 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let u of usuarios">
+                <tr
+                    *ngFor="let u of usuarios"
+                    [style.background-color]="usuarioSelecionadoId === u.id ? 'var(--bg-light)' : ''"
+                >
                     <td>{{ u.id }}</td>
-                    <td>{{ u.name }}</td>
-                    <td>{{ u.document || '-'}}</td>
+                    <td>
+                        <button
+                            type="button"
+                            (click)="selecionarUsuario(u)"
+                            title="Clique para selecionar este usuário"
+                            style="background: none; border: none; padding: 0; color: var(--primary); font-weight: 600; text-decoration: underline; cursor: pointer;"
+                        >
+                            {{ u.name }}
+                        </button>
+                    </td>
+                    <td>{{ u.document || '-' }}</td>
                     <td><span class="badge">{{ u.profile }}</span></td>
                 </tr>
                 <tr *ngIf="usuarios.length === 0">

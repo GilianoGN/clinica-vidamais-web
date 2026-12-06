@@ -1,20 +1,20 @@
 <section class="cadastro-container">
-<div class="stats-grid" *ngIf="estatisticas">
+    <div class="stats-grid" *ngIf="estatisticas">
         <div class="stat-box">
-        <span>Total de Pacientes</span>
-        <strong>{{ estatisticas.total_pacientes }}</strong>
+            <span>Total de Pacientes</span>
+            <strong>{{ estatisticas.total }}</strong>
         </div>
         <div class="stat-box">
-        <span>Média de Idade</span>
-        <strong>{{ estatisticas.idade_media }} anos</strong>
+            <span>Média de Idade</span>
+            <strong>{{ estatisticas.media_idade }} anos</strong>
         </div>
         <div class="stat-box" *ngIf="estatisticas.mais_novo">
-        <span>Mais Novo</span>
-        <strong>{{ estatisticas.mais_novo.nome }} ({{ estatisticas.mais_novo.idade }})</strong>
+            <span>Mais Novo</span>
+            <strong>{{ estatisticas.mais_novo.nome }} ({{ estatisticas.mais_novo.idade }})</strong>
         </div>
         <div class="stat-box" *ngIf="estatisticas.mais_velho">
-        <span>Mais Velho</span>
-        <strong>{{ estatisticas.mais_velho.nome }} ({{ estatisticas.mais_velho.idade }})</strong>
+            <span>Mais Velho</span>
+            <strong>{{ estatisticas.mais_velho.nome }} ({{ estatisticas.mais_velho.idade }})</strong>
         </div>
     </div>
 
@@ -25,84 +25,132 @@
         <div class="msg-erro" *ngIf="erro">{{ erro }}</div>
 
         <form class="form-grid" (ngSubmit)="salvarPaciente()">
-        <div class="campo">
-            <label for="p-nome">Nome Completo</label>
-            <input id="p-nome" name="nome" [(ngModel)]="novoPaciente.nome" required />
-        </div>
+            <div class="campo">
+                <label for="p-nome">Nome Completo</label>
+                <input id="p-nome" name="nome" [(ngModel)]="novoPaciente.nome" required />
+            </div>
 
-        <div class="campo">
-            <label for="p-cpf">CPF</label>
-            <input id="p-cpf" name="cpf" [(ngModel)]="novoPaciente.cpf" placeholder="000.000.000-00" required />
-        </div>
+            <div class="campo">
+                <label for="p-cpf">CPF</label>
+                <input id="p-cpf" name="cpf" [(ngModel)]="novoPaciente.cpf" placeholder="000.000.000-00" required />
+            </div>
 
-        <div class="campo">
-            <label for="p-idade">Idade</label>
-            <input id="p-idade" name="idade" type="number" [(ngModel)]="novoPaciente.idade" min="0" max="130" required />
-        </div>
+            <div class="campo">
+                <label for="p-idade">Idade</label>
+                <input id="p-idade" name="idade" type="number" [(ngModel)]="novoPaciente.idade" min="0" max="130" required />
+            </div>
 
-        <div class="campo">
-            <label for="p-tel">Telefone</label>
-            <input id="p-tel" name="telefone" [(ngModel)]="novoPaciente.telefone" placeholder="(21) 99999-9999" required />
-        </div>
+            <div class="campo">
+                <label for="p-tel">Telefone</label>
+                <input id="p-tel" name="telefone" [(ngModel)]="novoPaciente.telefone" placeholder="(21) 99999-9999" required />
+            </div>
 
-        <div class="campo-check">
-            <label>
-            <input type="checkbox" name="documento_em_dia" [(ngModel)]="novoPaciente.documento_em_dia" />
-            Documentos em dia
-            </label>
-        </div>
+            <div class="campo-check">
+                <label>
+                    <input type="checkbox" name="documento_em_dia" [(ngModel)]="novoPaciente.documento_em_dia" />
+                    Documentos em dia
+                </label>
+            </div>
 
-        <div class="campo-check">
-            <label>
-            <input type="checkbox" name="pagamento_em_dia" [(ngModel)]="novoPaciente.pagamento_em_dia" />
-            Pagamento em dia
-            </label>
-        </div>
+            <div class="campo-check">
+                <label>
+                    <input type="checkbox" name="pagamento_em_dia" [(ngModel)]="novoPaciente.pagamento_em_dia" />
+                    Pagamento em dia
+                </label>
+            </div>
 
-        <div class="campo-acoes">
-            <button type="submit" class="btn-salvar" [disabled]="salvando">
-            {{ salvando ? 'Salvando...' : 'Cadastrar Paciente' }}
-            </button>
-        </div>
+            <div
+                class="campo-acoes"
+                style="grid-column: 1 / -1; display: flex; flex-direction: row; align-items: center; gap: 10px; flex-wrap: wrap;"
+            >
+                <button
+                    type="submit"
+                    class="btn-salvar"
+                    [disabled]="salvando || excluindo"
+                    style="white-space: nowrap;"
+                >
+                    {{
+                        salvando
+                            ? 'Salvando...'
+                            : (pacienteSelecionadoId !== null ? 'Atualizar Paciente' : 'Cadastrar Paciente')
+                    }}
+                </button>
+
+                <button
+                    *ngIf="pacienteSelecionadoId !== null"
+                    type="button"
+                    [disabled]="salvando || excluindo"
+                    (click)="excluirPacienteSelecionado()"
+                    style="padding: 10px 18px; border: none; border-radius: 8px; background-color: var(--danger, #dc3545); color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap;"
+                >
+                    {{ excluindo ? 'Excluindo...' : 'Excluir Paciente' }}
+                </button>
+
+                <button
+                    *ngIf="pacienteSelecionadoId !== null"
+                    type="button"
+                    [disabled]="salvando || excluindo"
+                    (click)="cancelarEdicao()"
+                    style="padding: 10px 18px; border: 1px solid #cbd5e1; border-radius: 8px; background-color: #fff; color: var(--text-dark, #1e293b); font-weight: 600; cursor: pointer; white-space: nowrap;"
+                >
+                    Cancelar Edição
+                </button>
+            </div>
         </form>
     </div>
 
     <div class="card-painel">
         <h3>Pacientes Cadastrados</h3>
+        <p style="margin-top: 0; font-size: 0.88rem; color: var(--text-muted);">
+            Clique no nome do paciente para selecionar, editar ou excluir.
+        </p>
+
         <table class="tabela-dados">
-        <thead>
-            <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>CPF</th>
-            <th>Idade</th>
-            <th>Telefone</th>
-            <th>Docs</th>
-            <th>Pgto</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr *ngFor="let p of pacientes">
-            <td>{{ p.id }}</td>
-            <td>{{ p.nome }}</td>
-            <td>{{ p.cpf }}</td>
-            <td>{{ p.idade }}</td>
-            <td>{{ p.telefone }}</td>
-            <td>
-                <span class="badge" [class.badge-ok]="p.documento_em_dia" [class.badge-off]="!p.documento_em_dia">
-                {{ p.documento_em_dia ? 'OK' : 'Pendente' }}
-                </span>
-            </td>
-            <td>
-                <span class="badge" [class.badge-ok]="p.pagamento_em_dia" [class.badge-off]="!p.pagamento_em_dia">
-                {{ p.pagamento_em_dia ? 'Em dia' : 'Atrasado' }}
-                </span>
-            </td>
-            </tr>
-            <tr *ngIf="pacientes.length === 0">
-            <td colspan="7">Nenhum paciente cadastrado.</td>
-            </tr>
-        </tbody>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>CPF</th>
+                    <th>Idade</th>
+                    <th>Telefone</th>
+                    <th>Docs</th>
+                    <th>Pgto</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr
+                    *ngFor="let p of pacientes"
+                    [style.background-color]="pacienteSelecionadoId === p.id ? 'var(--bg-light)' : ''"
+                >
+                    <td>{{ p.id }}</td>
+                    <td>
+                        <button
+                            type="button"
+                            (click)="selecionarPaciente(p)"
+                            title="Clique para selecionar este paciente"
+                            style="background: none; border: none; padding: 0; color: var(--primary); font-weight: 600; text-decoration: underline; cursor: pointer;"
+                        >
+                            {{ p.nome }}
+                        </button>
+                    </td>
+                    <td>{{ p.cpf }}</td>
+                    <td>{{ p.idade }}</td>
+                    <td>{{ p.telefone }}</td>
+                    <td>
+                        <span class="badge" [class.badge-ok]="p.documento_em_dia" [class.badge-off]="!p.documento_em_dia">
+                            {{ p.documento_em_dia ? 'OK' : 'Pendente' }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge" [class.badge-ok]="p.pagamento_em_dia" [class.badge-off]="!p.pagamento_em_dia">
+                            {{ p.pagamento_em_dia ? 'Em dia' : 'Atrasado' }}
+                        </span>
+                    </td>
+                </tr>
+                <tr *ngIf="pacientes.length === 0">
+                    <td colspan="7">Nenhum paciente cadastrado.</td>
+                </tr>
+            </tbody>
         </table>
     </div>
 </section>

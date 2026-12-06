@@ -93,8 +93,13 @@
 }
 
 .campo-acoes {
+    grid-column: 1 / -1;
     display: flex;
+    flex-direction: row;
+    align-items: center;
     justify-content: flex-start;
+    gap: 10px;
+    flex-wrap: nowrap;
 }
 
 .btn-salvar {

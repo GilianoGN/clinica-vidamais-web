@@ -8,17 +8,35 @@
         <form class="form-grid" (ngSubmit)="salvarMedico()">
             <div class="campo">
                 <label for="m-nome">Nome do Médico</label>
-                <input id="m-nome" name="nome" [(ngModel)]="novoMedico.nome" placeholder="Ex: Dra. Ana Souza" required />
+                <input
+                    id="m-nome"
+                    name="nome"
+                    [(ngModel)]="novoMedico.nome"
+                    placeholder="Ex: Dra. Ana Souza"
+                    required
+                />
             </div>
 
             <div class="campo">
                 <label for="m-crm">CRM</label>
-                <input id="m-crm" name="crm" [(ngModel)]="novoMedico.crm" placeholder="Ex: 991234567" required />
+                <input
+                    id="m-crm"
+                    name="crm"
+                    [(ngModel)]="novoMedico.crm"
+                    placeholder="Ex: 991234567"
+                    required
+                />
             </div>
 
             <div class="campo">
                 <label for="m-esp">Especialidade</label>
-                <input id="m-esp" name="especialidade" [(ngModel)]="novoMedico.especialidade" placeholder="Ex: Clínico Geral" required />
+                <input
+                    id="m-esp"
+                    name="especialidade"
+                    [(ngModel)]="novoMedico.especialidade"
+                    placeholder="Ex: Clínico Geral"
+                    required
+                />
             </div>
 
             <div class="campo-check">
@@ -28,9 +46,41 @@
                 </label>
             </div>
 
-            <div class="campo-acoes">
-                <button type="submit" class="btn-salvar" [disabled]="salvando">
-                    {{ salvando ? 'Salvando...' : 'Cadastrar Médico' }}
+            <div
+                class="campo-acoes"
+                style="grid-column: 1 / -1; display: flex; flex-direction: row; align-items: center; gap: 10px; flex-wrap: wrap;"
+            >
+                <button
+                    type="submit"
+                    class="btn-salvar"
+                    [disabled]="salvando || excluindo"
+                    style="white-space: nowrap;"
+                >
+                    {{
+                        salvando
+                            ? 'Salvando...'
+                            : (medicoSelecionadoId !== null ? 'Atualizar Médico' : 'Cadastrar Médico')
+                    }}
+                </button>
+
+                <button
+                    *ngIf="medicoSelecionadoId !== null"
+                    type="button"
+                    [disabled]="salvando || excluindo"
+                    (click)="excluirMedicoSelecionado()"
+                    style="padding: 10px 18px; border: none; border-radius: 8px; background-color: var(--danger, #dc3545); color: #fff; font-weight: 600; cursor: pointer; white-space: nowrap;"
+                >
+                    {{ excluindo ? 'Excluindo...' : 'Excluir Médico' }}
+                </button>
+
+                <button
+                    *ngIf="medicoSelecionadoId !== null"
+                    type="button"
+                    [disabled]="salvando || excluindo"
+                    (click)="cancelarEdicao()"
+                    style="padding: 10px 18px; border: 1px solid #cbd5e1; border-radius: 8px; background-color: #fff; color: var(--text-dark, #1e293b); font-weight: 600; cursor: pointer; white-space: nowrap;"
+                >
+                    Cancelar Edição
                 </button>
             </div>
         </form>
@@ -38,30 +88,46 @@
 
     <div class="card-painel">
         <h3>Médicos Cadastrados</h3>
+        <p style="margin-top: 0; font-size: 0.88rem; color: var(--text-muted);">
+            Clique no nome do médico para selecionar, editar ou excluir.
+        </p>
+
         <table class="tabela-dados">
             <thead>
                 <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>CRM</th>
-                <th>Especialidade</th>
-                <th>Disponibilidade</th>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>CRM</th>
+                    <th>Especialidade</th>
+                    <th>Disponibilidade</th>
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let m of medicos">
-                <td>{{ m.id }}</td>
-                <td>{{ m.nome }}</td>
-                <td>{{ m.crm }}</td>
-                <td>{{ m.especialidade }}</td>
-                <td>
-                    <span class="badge" [class.badge-ok]="m.disponivel" [class.badge-off]="!m.disponivel">
-                    {{ m.disponivel ? 'Disponível' : 'Indisponível' }}
-                    </span>
-                </td>
+                <tr
+                    *ngFor="let m of medicos"
+                    [style.background-color]="medicoSelecionadoId === m.id ? 'var(--bg-light)' : ''"
+                >
+                    <td>{{ m.id }}</td>
+                    <td>
+                        <button
+                            type="button"
+                            (click)="selecionarMedico(m)"
+                            title="Clique para selecionar este médico"
+                            style="background: none; border: none; padding: 0; color: var(--primary); font-weight: 600; text-decoration: underline; cursor: pointer;"
+                        >
+                            {{ m.nome }}
+                        </button>
+                    </td>
+                    <td>{{ m.crm }}</td>
+                    <td>{{ m.especialidade }}</td>
+                    <td>
+                        <span class="badge" [class.badge-ok]="m.disponivel" [class.badge-off]="!m.disponivel">
+                            {{ m.disponivel ? 'Disponível' : 'Indisponível' }}
+                        </span>
+                    </td>
                 </tr>
                 <tr *ngIf="medicos.length === 0">
-                <td colspan="5">Nenhum médico cadastrado.</td>
+                    <td colspan="5">Nenhum médico cadastrado.</td>
                 </tr>
             </tbody>
         </table>

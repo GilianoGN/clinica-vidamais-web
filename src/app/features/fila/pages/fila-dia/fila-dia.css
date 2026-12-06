@@ -34,6 +34,22 @@
     cursor: not-allowed;
 }
 
+.fila-page .btn-confirmar-chamada {
+    padding: 8px 14px;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--secondary);
+    color: var(--surface);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.fila-page .btn-confirmar-chamada:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
 .fila-page .btn-secundario {
     padding: 8px 16px;
     border: 1px solid var(--primary);
@@ -57,7 +73,7 @@
 
 .fila-page .destaque-chamado {
     margin-top: 14px;
-    padding: 10px 14px;
+    padding: 12px 14px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius);
     background-color: var(--bg-light);
@@ -65,7 +81,75 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: 14px;
+}
+
+.fila-page .destaque-info,
+.fila-page .destaque-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.fila-page .box-confirmar-atendimento {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+}
+
+.fila-page .box-confirmar-atendimento h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: var(--text-dark);
+}
+
+.fila-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.fila-page .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fila-page .campo-full {
+    grid-column: 1 / -1;
+}
+
+.fila-page .campo label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.fila-page .campo input,
+.fila-page .campo textarea {
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    font-family: inherit;
+    background-color: var(--surface);
+    color: var(--text-dark);
+}
+
+.fila-page .campo textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
+.fila-page .campo-acoes {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .fila-page .tabela-dados th,

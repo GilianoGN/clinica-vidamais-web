@@ -26,11 +26,95 @@
         <div class="msg-erro" *ngIf="erro">{{ erro }}</div>
 
         <div class="destaque-chamado" *ngIf="ultimoChamado">
-            <strong>Último Chamado:</strong>
-            <span>Agenda #{{ ultimoChamado.id }}</span>
-            <span>Paciente ID: {{ ultimoChamado.paciente_id }}</span>
-            <span>Médico ID: {{ ultimoChamado.medico_id }}</span>
-            <span class="badge">{{ ultimoChamado.status }}</span>
+            <div class="destaque-info">
+                <strong>Último Chamado:</strong>
+                <span>Agenda #{{ ultimoChamado.id }}</span>
+                <span>Paciente ID: {{ ultimoChamado.paciente_id }}</span>
+                <span>Médico ID: {{ ultimoChamado.medico_id }}</span>
+                <span class="badge">{{ ultimoChamado.status }}</span>
+            </div>
+            <div class="destaque-acoes">
+                <button
+                    type="button"
+                    class="btn-confirmar-chamada"
+                    (click)="abrirConfirmacaoAtendimento(ultimoChamado)"
+                >
+                    Confirmar Chamada / Gerar Atendimento
+                </button>
+                <button
+                    type="button"
+                    class="btn-secundario"
+                    (click)="irParaEvolucao(ultimoChamado.id)"
+                >
+                    Abrir na Evolução
+                </button>
+            </div>
+        </div>
+
+        <div class="box-confirmar-atendimento" *ngIf="mostrarFormAtendimento">
+            <h3>Confirmar Chamada e Gerar Atendimento (Agenda #{{ novoAtendimento.agenda_id }})</h3>
+
+            <form class="form-grid" (ngSubmit)="confirmarEGerarAtendimento()">
+                <div class="campo">
+                    <label for="fila-agenda-id">ID da Agenda</label>
+                    <input
+                        id="fila-agenda-id"
+                        name="agenda_id"
+                        type="number"
+                        [(ngModel)]="novoAtendimento.agenda_id"
+                        required
+                    />
+                </div>
+
+                <div class="campo">
+                    <label for="fila-data-atendi">Data e Hora do Atendimento</label>
+                    <input
+                        id="fila-data-atendi"
+                        name="data_atendi"
+                        type="datetime-local"
+                        [(ngModel)]="novoAtendimento.data_atendi"
+                        required
+                    />
+                </div>
+
+                <div class="campo campo-full">
+                    <label for="fila-evolucao">Evolução Clínica</label>
+                    <textarea
+                        id="fila-evolucao"
+                        name="evolucao_clinica"
+                        [(ngModel)]="novoAtendimento.evolucao_clinica"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="campo campo-full">
+                    <label for="fila-diagnostico">Diagnóstico</label>
+                    <textarea
+                        id="fila-diagnostico"
+                        name="diagnostico"
+                        [(ngModel)]="novoAtendimento.diagnostico"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="campo-acoes">
+                    <button
+                        type="submit"
+                        class="btn-salvar"
+                        [disabled]="salvandoAtendimento"
+                    >
+                        {{ salvandoAtendimento ? 'Gerando...' : 'Confirmar e Gerar Atendimento' }}
+                    </button>
+                    <button
+                        type="button"
+                        class="btn-secundario"
+                        [disabled]="salvandoAtendimento"
+                        (click)="cancelarConfirmacaoAtendimento()"
+                    >
+                        Cancelar
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
