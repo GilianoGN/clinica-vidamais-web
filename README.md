@@ -100,13 +100,16 @@ src/
 
 1. caminho:
 
-        acesse a pagina: https://clinica-vidamais-web.onrender.com
+        * acesse a pagina: https://clinica-vidamais-web.onrender.com
+
+---
+
 
 2. senha de acesso
 
-        __Usuário:__ Visitante
+        * __Usuário:__ Visitante
 
-        __Senha:__ visit123
+        * __Senha:__ visit123
 
 ## Autor
 ### Giliano G. Novais
