@@ -96,6 +96,18 @@ src/
    git clone [https://github.com/](https://github.com/)[seu-usuario]/[seu-repositorio].git
    cd [seu-repositorio]
 
+## Como acessar a plataforma no ar
+
+1. caminho:
+
+        acesse a pagina: https://clinica-vidamais-web.onrender.com
+
+2. senha de acesso
+
+        __Usuário:__ Visitante
+
+        __Senha:__ visit123
+
 ## Autor
 ### Giliano G. Novais
 Estudante de Análise e Desenvolvimento de Sistemas (Anhanguera Educacional) * Desenvolvedor em formação com foco em Back-End (Java / Spring Boot) e aplicações web FullStack.
